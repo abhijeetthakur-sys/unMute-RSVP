@@ -7,7 +7,7 @@
 <meta name="description" content="Reserve your seat for Artium unMute Kolkata — an evening of Rabindra Sangeet, Nazrul Geeti, Folk and more.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Artium unMute Kolkata — RSVP">
-<meta property="og:description" content="Wednesday 24 September, 5:00–6:30 PM. Rabindra Sangeet, Nazrul Geeti, Baul, Shyama Sangeet and more. Reserve your seat.">
+<meta property="og:description" content="Wednesday 24 September, 5:00–6:30 PM. Rabindra Sangeet, Nazrul Geeti, Folk, Shyama Sangeet and more. Reserve your seat.">
 <meta property="og:image" content="https://res.cloudinary.com/dd7s6bb58/image/upload/v1788183750/unMute_Cities_2048x2048_3_r3mxak.png">
 <meta property="og:image:width" content="2048">
 <meta property="og:image:height" content="2048">
@@ -291,12 +291,13 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
     </div>
 
     <p class="when">Wednesday, 24 September<br><em>5:00 – 6:30 in the evening</em></p>
-    <p class="where" id="venueLine"><b>Venue:</b> Unwind Spaces & Events, Sector V, Bidhannagar, Kolkata</p>
+    <p class="where"><b>Venue:</b> <span id="venueName">to be confirmed</span></p>
 
     <p class="blurb">
       An evening of Bengal's own music — Rabindra Sangeet, Nazrul Geeti, Folk,
       Shyama Sangeet — with some contemporary Bangla and Hindi along the way.
       Our teachers and students, each singing one song they chose themselves.
+      There's no host: every artist introduces their own song before they sing it.
       <span class="bring">You're warmly invited to bring a guest who'd enjoy an evening like
       this: a student, a friend, someone in your family who loves music. Add their details
       below and we'll keep a seat.</span>
@@ -405,7 +406,7 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 
     <div class="done" id="done" hidden>
       <h2>Your seat is reserved.</h2>
-      <p id="doneLine">We'll send the venue details and timings closer to the day.</p>
+      <p id="doneLine">We'll send a reminder a couple of days before. If your plans change, just let us know so we can free the seat for someone else.</p>
       <p>See you on the 24th.</p>
     </div>
 
@@ -421,11 +422,11 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
    CONFIG — edit these three lines only
 ------------------------------------------------------------------ */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgnjPwA0AztFNwHhCVyhYKITYegCFfwQPMDkjOka7nRMIyzujZbfx1obvuGieLaO2OjQ/exec";
-const VENUE      = "";              // e.g. "Studio Mahira, Kolkata"
+const VENUE      = "Unwind Spaces & Events, Sector V, Bidhannagar, Kolkata";
 const DEADLINE   = "10 September";  // shown in the postmark copy
 /* ---------------------------------------------------------------- */
 
-if (VENUE) document.getElementById('venueLine').textContent = VENUE;
+if (VENUE) document.getElementById('venueName').textContent = VENUE;
 
 const form   = document.getElementById('rsvp');
 const btn    = document.getElementById('submitBtn');
@@ -496,7 +497,7 @@ form.addEventListener('submit', async (ev)=>{
     if(!coming){
       done.querySelector('h2').textContent = 'Thank you for letting us know.';
       document.getElementById('doneLine').textContent =
-        "We're sorry to miss you this time — there'll be more evenings like this.";
+        "Sorry to miss you this time. There'll be more evenings like this — we'll keep you posted.";
       done.querySelector('p:last-child').remove();
     }
     done.scrollIntoView({behavior:'smooth', block:'start'});
